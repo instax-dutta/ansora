@@ -6,14 +6,12 @@
 # .next as plain static files, so every route 404s even though the build
 # succeeded.
 #
-# NODE_VERSION matches `engines.node` in package.json.
+# The Node version is not pinned here on purpose: Netlify reads engines.node
+# from package.json, so every deployment keeps its own version.
 
 [build]
   command = "npm run build"
   publish = ".next"
-
-[build.environment]
-  NODE_VERSION = "24"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

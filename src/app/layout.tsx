@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Fraunces, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { getSiteConfig } from "@/lib/site-config";
 import { withFeeds } from "@/lib/seo/metadata";
 import { buildThemeCss } from "@/lib/theme";
@@ -83,6 +84,13 @@ export default async function RootLayout({
         <style>{themeCss}</style>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
+        {/*
+          Vercel Web Analytics only exists on Vercel: the script it loads lives
+          at /_vercel/insights, which no other host serves, so emitting it
+          anywhere else is a dead request on every page. Netlify, Docker and
+          VPS deployments get Ansora's own opt-in analytics instead.
+        */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );
