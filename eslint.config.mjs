@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Netlify writes its build output and local site state here. `netlify
+    // build` and `netlify dev` both create it, so it is present in the working
+    // tree of anyone who deploys there, and it is generated code.
+    ".netlify/**",
   ]),
 ]);
 
