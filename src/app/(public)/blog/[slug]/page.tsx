@@ -15,11 +15,17 @@ import { getSiteConfig } from "@/lib/site-config";
 import { countWords, formatDate, readingTimeMinutes } from "@/lib/utils";
 
 export const revalidate = 3600;
-export const dynamicParams = true;
+// `dynamicParams` stays at its default (true), so a server build still renders
+// an unlisted path on demand. A static export cannot, and rejects an explicit
+// `true`, so it only ever ships the enumerated paths.
 
 /** Build-time SSG for self-hosted builds; ISR-on-demand for serverless. */
 export async function generateStaticParams() {
-  if (process.env.DEPLOYMENT_MODE === "serverless") return [];
+  // A serverless build prerenders each post on demand. A static export has no
+  // server to do that, so every path has to be enumerated at build time.
+  if (process.env.DEPLOYMENT_MODE === "serverless" && !process.env.STATIC_EXPORT) {
+    return [];
+  }
   const posts = await (await getAdapter()).listPosts();
   return posts.filter((p) => p.published).map((p) => ({ slug: p.slug }));
 }

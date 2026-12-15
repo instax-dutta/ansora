@@ -7,6 +7,7 @@ Dev/admin helpers: password hashing, GitHub content-repo utilities, and the end-
 - `hash-password.mjs` — generates bcrypt hashes for `ADMIN_PASSWORD_HASH` (`npm run hash-password`)
 - `github-repo.mjs` — `ls | get | snapshot | restore | commits` against a content repo (needs `GITHUB_REPO` + `GITHUB_TOKEN`)
 - `verify-serverless.sh` — full serverless-mode harness (login, post CRUD, settings, commit verification; snapshots + restores the repo)
+- `prepare-static-export.mjs` — run by `npm run build:static`; deletes the routes a static export cannot serve (`/admin`, `/api`, the `/md` index) before the build, and refuses outside CI unless `--force` is passed
 - `check-analytics-docs.mjs` — asserts the DOX chain documents analytics (child doc, parent indexes, README, `.env.example`); used as a runnable gate, not run in CI
 
 ## Local Contracts

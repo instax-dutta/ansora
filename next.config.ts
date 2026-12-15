@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 /**
  * Origins the configured analytics tracker needs the CSP to allow.
@@ -70,6 +72,28 @@ const SECURITY_HEADERS = [
   },
 ];
 
+/**
+ * A static export has no server, so `headers()` never runs and the host has to
+ * apply the policy from a file instead. Write that file here rather than
+ * checking one in, so the policy keeps exactly one source and the analytics
+ * origins are already substituted into it.
+ */
+if (process.env.STATIC_EXPORT) {
+  const lines = SECURITY_HEADERS.map((h) => `  ${h.key}: ${h.value}`);
+  writeFileSync(
+    join(process.cwd(), "public", "_headers"),
+    [
+      "/*",
+      ...lines,
+      "",
+      "# the markdown mirror is written without a file extension",
+      "/md/*",
+      "  Content-Type: text/markdown; charset=utf-8",
+      "",
+    ].join("\n"),
+  );
+}
+
 const nextConfig: NextConfig = {
   /**
    * Bake the CSP's analytics allowlist into the build.
@@ -85,7 +109,7 @@ const nextConfig: NextConfig = {
   // Standalone output lets the Dockerfile ship a minimal production server.
   // On Vercel it's unnecessary and breaks its build (missing
   // .next/next-server.js.nft.json), so only enable it off-platform.
-  output: process.env.VERCEL ? undefined : "standalone",
+  output: process.env.STATIC_EXPORT ? "export" : process.env.VERCEL ? undefined : "standalone",
   // These packages use runtime `require()` / dynamic imports and are best
   // left unbundled and externalized to node_modules in the standalone build.
   serverExternalPackages: ["simple-git", "octokit"],

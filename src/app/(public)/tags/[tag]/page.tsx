@@ -14,13 +14,19 @@ import { getSiteConfig } from "@/lib/site-config";
 import { resolveTagFromSlug, tagSlug } from "@/lib/utils";
 
 export const revalidate = 3600;
-export const dynamicParams = true;
+// `dynamicParams` stays at its default (true), so a server build still renders
+// an unlisted path on demand. A static export cannot, and rejects an explicit
+// `true`, so it only ever ships the enumerated paths.
 
 /** One list read per request, shared by generateMetadata and the page body. */
 const listPosts = cache(safeListPosts);
 
 export async function generateStaticParams() {
-  if (process.env.DEPLOYMENT_MODE === "serverless") return [];
+  // A serverless build prerenders each post on demand. A static export has no
+  // server to do that, so every path has to be enumerated at build time.
+  if (process.env.DEPLOYMENT_MODE === "serverless" && !process.env.STATIC_EXPORT) {
+    return [];
+  }
   const posts = await (await getAdapter()).listPosts();
   const slugs = new Set(
     posts

@@ -50,6 +50,10 @@ next-env.d.ts
 # directory becomes its own git repository — don't nest it in this repo.
 /content/.git/
 
+# emitted by a static export build from the same header list next.config.ts
+# applies on a server, so it is generated rather than source
+/public/_headers
+
 # brag video output (generated, not source)
 /brag-output/
 

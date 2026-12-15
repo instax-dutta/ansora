@@ -82,6 +82,7 @@ Default section order:
 - **Components use theme tokens, not hex colors.** Palette hex lives only in `src/lib/theme.ts` and the `globals.css` fallbacks.
 - **SEO/AEO surface is non-negotiable** — canonical URLs, metadata, JSON-LD entity graph, RSS/JSON Feed/sitemap/robots/llms.txt/llms-full.txt, markdown content negotiation stay correct.
 - **Security baseline (audited 2026-08):** slugs are validated by `isSafeSlug()` inside both content adapters before touching any path; every mutating admin API route runs `isCrossOrigin()`; site-wide security headers live only in `next.config.ts` (the analytics CSP allowlist is compiled there from `ANALYTICS_SCRIPT_ORIGIN` and is therefore a **build-time** input — do not add a second, runtime CSP source); JSON-LD embeds through `serializeJsonLd()`/`components/JsonLd.tsx`. Do not bypass any of these.
+- **Static export is a build mode, not a deployment mode.** `STATIC_EXPORT=1 npm run build:static` writes `out/` for a host with no runtime: `output: "export"`, no admin or API routes, and a `_headers` file generated from the same list `headers()` applies on a server. A server build is untouched by it. This is the only place routes may branch on the build target, and it stays confined to `next.config.ts` and the `generateStaticParams`/`dynamicParams` of the public routes.
 - **Deep reference:** `docs/foundation.md` is the canonical codebase knowledge doc — read it before major work.
 
 ## Child DOX Index updates
