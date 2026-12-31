@@ -97,4 +97,4 @@ Default section order:
 
 Root-owned files: `README.md`, `LICENSE`, `Dockerfile`, `docker-compose.yml`, `render.yaml`, `package.json`, `next.config.ts`, `.env.example`, `vitest.config.mts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs`, `.gitignore`, `.dockerignore`.
 
-Repository documentation lives in `docs/`: `foundation.md` (canonical deep reference), `analytics-prd.md` (design record for the analytics feature), `design/` (theme voice briefs + comparison renders), `netlify-multi-blog-setup.md`.
+Repository documentation lives in `docs/`: `foundation.md` (canonical deep reference), `analytics-prd.md` (design record for the analytics feature), `design/` (theme voice briefs + comparison renders), `netlify-multi-blog-setup.md`, `todo-cloudflare-web-analytics.md` (open platform task).
